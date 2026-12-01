@@ -43,12 +43,14 @@ import com.phantomvk.identifier.provider.XiaomiProvider
 import com.phantomvk.identifier.provider.XtcProvider
 import com.phantomvk.identifier.provider.ZteProvider
 import com.phantomvk.identifier.provider.ZuiProvider
+import java.util.concurrent.atomic.AtomicBoolean
 
 internal class SerialRunnable(
   config: ProviderConfig
 ) : AbstractProvider(config), Consumer, Disposable {
 
-  private val disposed = config.isDisposed
+  // A canceled subscriber must not cancel a query that still has other subscribers.
+  private val disposed = AtomicBoolean()
 
   init {
     setConsumer(this)
@@ -61,13 +63,13 @@ internal class SerialRunnable(
 
     val l = config.onPrivacyAcceptedListener
     if (l != null && !l.isAccepted()) {
-      getConsumer().onError(PRIVACY_IS_NOT_ACCEPTED)
+      invokeCallback { it.onError(PRIVACY_IS_NOT_ACCEPTED) }
       return
     }
 
     val cached = CacheCenter.get(config)
     if (cached != null) {
-      getConsumer().onSuccess(cached)
+      invokeCallback { it.onSuccess(cached) }
       return
     }
 
@@ -95,7 +97,7 @@ internal class SerialRunnable(
   }
 
   private fun execute(providers: List<AbstractProvider>, index: Int) {
-    if (disposed.get()) {
+    if (config.isDisposed.get()) {
       return
     }
 
@@ -133,7 +135,7 @@ internal class SerialRunnable(
   }
 
   private fun getGoogleAdsId(r: IdentifierResult?) {
-    if (disposed.get()) {
+    if (config.isDisposed.get()) {
       return
     }
 
@@ -172,7 +174,9 @@ internal class SerialRunnable(
 
   override fun onError(msg: String, throwable: Throwable?) {
     if (config.isMergeRequests) {
-      removeRunnableSet(config.getCacheKey())?.forEach { r ->
+      val subscribers = removeRunnableSet(config.getCacheKey(), this)
+      cancelQuery()
+      subscribers?.forEach { r ->
         r.invokeCallback { it.onError(msg, throwable) }
       }
       return
@@ -183,7 +187,9 @@ internal class SerialRunnable(
 
   override fun onSuccess(result: IdentifierResult) {
     if (config.isMergeRequests) {
-      removeRunnableSet(config.getCacheKey())?.forEach { r ->
+      val subscribers = removeRunnableSet(config.getCacheKey(), this)
+      cancelQuery()
+      subscribers?.forEach { r ->
         r.invokeCallback { it.onSuccess(result) }
       }
       return
@@ -200,16 +206,26 @@ internal class SerialRunnable(
     return disposed.get()
   }
 
+  private fun cancelQuery() {
+    if (config.isDisposed.compareAndSet(false, true)) {
+      config.clearServiceConn().forEach { unbindServiceQuietly(it) }
+    }
+  }
+
   private fun invokeCallback(callback: ((Consumer) -> Unit)?) {
     if (disposed.get()) {
       return
     }
 
     if (disposed.compareAndSet(false, true)) {
-      // Unbind all running service connections.
-      config.clearServiceConn().forEach { unbindServiceQuietly(it) }
+      if (config.isMergeRequests) {
+        CacheCenter.removeRunnable(config.getCacheKey(), this)?.cancelQuery()
+      } else {
+        cancelQuery()
+      }
 
       val consumer = config.consumer
+      config.consumer = null
       if (callback != null && consumer != null) {
         if (config.isAsyncCallback && Looper.getMainLooper() == Looper.myLooper()) {
           config.executor.execute { callback.invoke(consumer) }
@@ -218,12 +234,6 @@ internal class SerialRunnable(
         } else {
           callback.invoke(consumer)
         }
-      }
-
-      config.consumer = null
-
-      if (config.isMergeRequests) {
-        CacheCenter.removeRunnable(config.getCacheKey(), this)
       }
     }
   }
