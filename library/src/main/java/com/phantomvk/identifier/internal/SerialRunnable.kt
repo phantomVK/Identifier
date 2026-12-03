@@ -44,6 +44,7 @@ import com.phantomvk.identifier.provider.XiaomiProvider
 import com.phantomvk.identifier.provider.XtcProvider
 import com.phantomvk.identifier.provider.ZteProvider
 import com.phantomvk.identifier.provider.ZuiProvider
+import com.phantomvk.identifier.provider.ZuoyebangProvider
 
 internal class SerialRunnable(
   config: ProviderConfig
@@ -346,6 +347,11 @@ internal class SerialRunnable(
 
     if (isSysPropertyContainsKey("ro.build.freeme.label")) {
       providers.add(FreemeProvider(config))
+      return
+    }
+
+    if ("true".equals(getSysProperty("persist.sys.oaid.enable", "false"), true)) {
+      providers.add(ZuoyebangProvider(config))
       return
     }
 

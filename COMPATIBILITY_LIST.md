@@ -31,6 +31,7 @@
 |       XtcProvider.kt       |                  |      |      |      |
 |       ZteProvider.kt       |       ZTE        |  Y   |  Y   |  Y   |
 |       ZuiProvider.kt       | Lenovo, Motorola |  Y   |  Y   |  Y   |
+|    ZuoyebangProvider.kt    |    Zuoyebang     |      |      |      |
 
 ## Compatible Android device list.
 
