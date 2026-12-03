@@ -232,8 +232,13 @@ internal class SerialRunnable(
   }
 
   private fun addProviders(providers: ArrayList<AbstractProvider>) {
-    if (isBrand("360", "360")) {
+    if (isBrand("360", "360")
+      || isBrand("360UI", "360UI")
+      || isBrand("360UI", "360")
+      || isContentProviderExisted("com.qiku.id")
+    ) {
       providers.add(QikuBinderProvider(config))
+      providers.add(QikuServiceProvider(config))
       return
     }
 
