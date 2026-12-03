@@ -39,6 +39,7 @@ import com.phantomvk.identifier.provider.QikuBinderProvider
 import com.phantomvk.identifier.provider.QikuServiceProvider
 import com.phantomvk.identifier.provider.SamsungProvider
 import com.phantomvk.identifier.provider.VivoProvider
+import com.phantomvk.identifier.provider.XiaomiContentProvider
 import com.phantomvk.identifier.provider.XiaomiProvider
 import com.phantomvk.identifier.provider.XtcProvider
 import com.phantomvk.identifier.provider.ZteProvider
@@ -294,6 +295,7 @@ internal class SerialRunnable(
       || isSysPropertyContainsKey("ro.miui.ui.version.name")
     ) {
       providers.add(XiaomiProvider(config))
+      providers.add(XiaomiContentProvider(config))
       return
     }
 

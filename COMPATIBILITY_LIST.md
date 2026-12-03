@@ -27,6 +27,7 @@
 |     SamsungProvider.kt     |     Samsung      |  Y   |  Y   |  Y   |
 |      VivoProvider.kt       |       Vivo       |  Y   |  Y   |      |
 |     XiaomiProvider.kt      |      Xiaomi      |  Y   |  Y   |  Y   |
+|  XiaomiContentProvider.kt  |      Xiaomi      |  Y   |  Y   |  Y   |
 |       XtcProvider.kt       |                  |      |      |      |
 |       ZteProvider.kt       |       ZTE        |  Y   |  Y   |  Y   |
 |       ZuiProvider.kt       | Lenovo, Motorola |  Y   |  Y   |  Y   |
