@@ -25,6 +25,7 @@ import com.phantomvk.identifier.provider.HuaweiContentProvider
 import com.phantomvk.identifier.provider.HuaweiSdkProvider
 import com.phantomvk.identifier.provider.HuaweiServiceProvider
 import com.phantomvk.identifier.provider.HuaweiSettingsProvider
+import com.phantomvk.identifier.provider.LeidianProvider
 import com.phantomvk.identifier.provider.MeizuProvider
 import com.phantomvk.identifier.provider.NO_IMPLEMENTATION_FOUND
 import com.phantomvk.identifier.provider.NubiaProvider
@@ -347,6 +348,11 @@ internal class SerialRunnable(
 
     if (isSysPropertyContainsKey("ro.build.freeme.label")) {
       providers.add(FreemeProvider(config))
+      return
+    }
+
+    if (isSysPropertyContainsKey("init.svc.ldinit") || isBrand("LEIDIAN", "LEIDIAN")) {
+      providers.add(LeidianProvider(config))
       return
     }
 
