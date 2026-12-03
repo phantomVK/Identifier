@@ -21,28 +21,17 @@ internal class QikuServiceProvider(config: ProviderConfig) : AbstractProvider(co
   }
 
   override fun call(binder: IBinder): BinderResult {
-    if (config.isVerifyLimitAdTracking) {
-      if (readBoolean(binder, 8, false)) {
-        return Failed(LIMIT_AD_TRACKING_IS_ENABLED)
-      }
+    if (!readBoolean(binder, 1, true)) {
+      return Failed(NOT_SUPPORTED)
     }
 
-    return queryId(binder, 3, 4, 5)
+    return when (val o = getId(binder, 3)) {
+      is Failed -> o
+      is Success -> {
+        val vaid = if (config.idConfig.isVaidEnabled) getId(binder, 4).id else null
+        val aaid = if (config.idConfig.isAaidEnabled) getId(binder, 5).id else null
+        Success(o.id, vaid, aaid)
+      }
+    }
   }
-
-//  private fun isSupported(remote: IBinder): Int {
-//    val data = Parcel.obtain()
-//    val reply = Parcel.obtain()
-//    try {
-//      data.writeInterfaceToken("com.qiku.id.IOAIDInterface")
-//      remote.transact(1, data, reply, 0)
-//      reply.readException()
-//      return reply.readInt()
-//    } catch (_: Throwable) {
-//      return 0
-//    } finally {
-//      reply.recycle()
-//      data.recycle()
-//    }
-//  }
 }
