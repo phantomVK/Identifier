@@ -184,6 +184,7 @@
 |     OPPO     | OPPO  |    Find X7    |  PHZ110   | OP5661L1 |   34    |   OPPO/PHZ110/OP5661L1:14/UP1A.231005.007/U.180c1f1_1748e-4f5ab:user/release-keys   |
 |     OPPO     | OPPO  |      Pad      |  OPD2101  |  OP5223  |   34    |     OPPO/OPD2101/OP5223:14/UKQ1.230924.001/R.1acf252-1-131d2b:user/release-keys     |
 |     OPPO     | OPPO  |   Reno8 Pro   |  PGAM10   |  OP5285  |   34    |      OPPO/PGAM10/OP5285:14/UKQ1.230924.001/S.1bd58e4-1-4d153:user/release-keys      |
+|     OPPO     | OPPO  |    Reno 14    |  PLA110   | OP5E0BL1 |   36    |  OPPO/PLA110/OP5E0BL1:16/BP2A.250605.015/V.276532a-1fe3f4-1ec42e:user/release-keys  |
 |     OPPO     | OPPO  |    Reno 15    |  PLW110   | OP61B7L1 |   36    | OPPO/PLW110/OP61B7L1:16/AP3A.240617.008/B.3e23af2-1a5ed6d-1a5ed6f:user/release-keys |
 
 ### Qiku
