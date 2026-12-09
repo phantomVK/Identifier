@@ -15,6 +15,7 @@
 |    HuaweiSdkProvider.kt    |      Huawei      |  Y   |  Y   |      |
 |  HuaweiServiceProvider.kt  |      Huawei      |  Y   |  Y   |      |
 | HuaweiSettingsProvider.kt  |      Huawei      |  Y   |  Y   |      |
+|     LeidianProvider.kt     |     Leidian      |      |      |      |
 |      MeizuProvider.kt      |      Meizu       |  Y   |  Y   |      |
 |      NubiaProvider.kt      |      Nubia       |  Y   |  Y   |  Y   |
 |   OppoColorOsProvider.kt   |       Oppo       |  Y   |  Y   |      |
@@ -27,9 +28,11 @@
 |     SamsungProvider.kt     |     Samsung      |  Y   |  Y   |  Y   |
 |      VivoProvider.kt       |       Vivo       |  Y   |  Y   |      |
 |     XiaomiProvider.kt      |      Xiaomi      |  Y   |  Y   |  Y   |
+|  XiaomiContentProvider.kt  |      Xiaomi      |  Y   |  Y   |  Y   |
 |       XtcProvider.kt       |                  |      |      |      |
 |       ZteProvider.kt       |       ZTE        |  Y   |  Y   |  Y   |
 |       ZuiProvider.kt       | Lenovo, Motorola |  Y   |  Y   |  Y   |
+|    ZuoyebangProvider.kt    |    Zuoyebang     |      |      |      |
 
 ## Compatible Android device list.
 
